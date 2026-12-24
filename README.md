@@ -60,10 +60,6 @@ python run_local.py
 # Optional: capture/expand gesture dataset under data/
 python create_dataset.py
 
-```
 
-
-
-```
 
 ```
