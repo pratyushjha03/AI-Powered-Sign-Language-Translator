@@ -2,6 +2,11 @@
 
 A real-time webcam-based hand gesture classification pipeline built in Python using OpenCV, MediaPipe hand tracking, TensorFlow/Keras (`Model/keras_model.h5`), and Google Text-to-Speech (`gTTS`), turning raw webcam gesture captures into a reproducible dataset collection, legacy model loading, and live inference workflow.
 
+## Demo
+
+- Add 1–2 screenshots or a short GIF of the live webcam overlay (e.g., `assets/demo-webcam.png`) and your architecture diagram (`assets/architecture.png`) once exported from `draw.io`.
+- Embed them in the repo using relative paths so GitHub renders them automatically on `main`.
+
 ## Project Structure
 
 ```text
@@ -66,6 +71,30 @@ python run_local.py
 # Optional: capture/expand gesture dataset under data/
 python create_dataset.py
 ```
+
+## Troubleshooting
+
+- **PowerShell blocks `Activate.ps1` (`PSSecurityException` / execution policy):** Bypass it for the current terminal session only, or skip activation and call the venv interpreter directly:
+  ```powershell
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+  .\.venv311\Scripts\Activate.ps1
+  # Or run directly without activating:
+  .\.venv311\Scripts\python.exe .\run_local.py
+  ```
+- **Command Prompt (`cmd.exe`) alternative:**
+  ```cmd
+  .venv311\Scripts\activate.bat && python run_local.py
+  ```
+- **Wrong working directory or duplicate wrapper files:** Always `cd` into the repository root containing `.venv311/`, `Model/`, and `run_local.py` before running so relative paths resolve properly.
+- **Broken venv after moving/renaming folders:** If `.venv311\Scripts\python.exe` fails after relocating the folder, recreate `.venv311` with `py -3.11 -m venv .venv311` and reinstall the dependencies above.
+- **Legacy `.h5` deserialization errors (`DepthwiseConv2D` / `groups: 1`):** Do not run against a global Keras 3 install; use `run_local.py` inside `.venv311/` with `tf_keras`.
+
+## Limitations & Scope
+
+- **Static / isolated gestures only:** Designed for discrete sign/gesture frames rather than continuous sentence-level signing or grammar translation.
+- **Environmental sensitivity:** Lighting changes, cluttered backgrounds, and camera framing can lower confidence scores.
+- **Audio & landmark integration:** Confirm which `gTTS` and MediaPipe hooks are actively invoked inside `test.py` before relying on them in demos.
+- **Dataset footprint:** Depending on your `.gitignore` and local clone, `data/` may be large or omitted from fresh checkouts—regenerate samples with `create_dataset.py` if needed.
 
 ## Notes
 
