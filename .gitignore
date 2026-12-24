@@ -1,0 +1,8 @@
+﻿.venv311/
+__pycache__/
+*.pyc
+.idea/
+hand_landmarker.task
+run_local.py
+Model/keras_model_backup.h5
+Model/keras_model_fixed.h5
