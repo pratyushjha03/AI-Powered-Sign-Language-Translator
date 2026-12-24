@@ -62,9 +62,7 @@ python create_dataset.py
 
 ```
 
-## Author
 
-Pratyush Kumar Jha — [GitHub](https://www.google.com/search?q=https://github.com/pratyushjha03) · [LinkedIn](https://www.google.com/search?q=https://www.linkedin.com/in/pratyushjha9136)
 
 ```
 
